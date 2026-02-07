@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Results Portal</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            position: relative;
+        }
+        #footer {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to the School Results Portal</h1>
+    <form id="userTypeForm">
+        <label for="userType">Are you a:</label>
+        <select id="userType" name="userType" required>
+            <option value="">Select...</option>
+            <option value="teacher">Teacher</option>
+            <option value="student">Student</option>
+        </select>
+        <button type="submit">Next</button>
+    </form>
+
+    <div id="nextPage" style="display:none;">
+        <h2 id="pageTitle"></h2>
+        <div id="teacherUpload" style="display:none;">
+            <h3>Upload Results</h3>
+            <input type="file" id="resultFile" accept=".mdb" required>
+            <button id="uploadButton">Upload</button>
+        </div>
+        <div id="studentCheck" style="display:none;">
+            <h3>Check Results</h3>
+            <label for="studentId">Enter your registered ID:</label>
+            <input type="text" id="studentId" required>
+            <button id="checkResultsButton">Check Results</button>
+        </div>
+    </div>
+
+    <div id="footer">Trevor Yonas</div>
+
+    <script>
+        document.getElementById('userTypeForm').onsubmit = function(event) {
+            event.preventDefault();
+            const userType = document.getElementById('userType').value;
+            document.getElementById('nextPage').style.display = 'block';
+            document.getElementById('pageTitle').innerText = userType === 'teacher' ? 'Teacher Portal' : 'Student Portal';
+            document.getElementById('teacherUpload').style.display = userType === 'teacher' ? 'block' : 'none';
+            document.getElementById('studentCheck').style.display = userType === 'student' ? 'block' : 'none';
+        };
+
+        document.getElementById('uploadButton').onclick = function() {
+            // Logic to handle file upload
+        };
+
+        document.getElementById('checkResultsButton').onclick = function() {
+            const studentId = document.getElementById('studentId').value;
+            // Logic to check results using studentId
+        };
+    </script>
+</body>
+</html>
